@@ -132,7 +132,7 @@ $$('[data-m]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.m==mode);b.o
 $$('.hit').forEach(e=>{const go=()=>{if(e.dataset.sw)sw[e.dataset.sw]^=1;else{const b=+e.dataset.b;if(mode==0)q=b==0?(q+1)%16:b==3?0:q;if(mode==2)q=b==[2,0,3,1][q]?q+1:0}const k=e.dataset.sw?`[data-sw="${e.dataset.sw}"]`:`[data-b="${e.dataset.b}"]`;board();$(k).focus()};e.onclick=go;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();go()}}})}
 function term(){$('#run').onclick=()=>{const out=$('#out');out.textContent='Running...';
 const exec=()=>setTimeout(()=>{let o='';try{const code=JSCPP.run($('#src').value,$('#in').value,{stdio:{write:t=>o+=t},maxTimeout:2000});out.textContent=o+'\n[exit '+(code?.v??code??0)+']'}catch(e){out.textContent=o+'\nError: '+(e.message||e)}},20);
-if(window.JSCPP)return exec();const t=document.createElement('script');t.src='js/jscpp.js';t.onload=exec;t.onerror=()=>out.textContent='The C++ interpreter did not load.';document.head.append(t)}}
+if(window.JSCPP)return exec();const t=document.createElement('script');t.src='jscpp.js';t.onload=exec;t.onerror=()=>out.textContent='The C++ interpreter did not load.';document.head.append(t)}}
 function open_(k){const[t,h,n]=art[k];$('#at').textContent=t;$('#ab').innerHTML=h;$('#an').textContent=n;$$('.w').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==k));if(k=='fpga')board();if(k=='code')term()}
 function dots(){const c=$('#nm');if(!c)return;const g=c.getContext('2d'),o=document.createElement('canvas');o.width=600;o.height=220;
 const x=o.getContext('2d');x.font='700 210px Arial,Helvetica,sans-serif';x.fillText('Filza',8,175,584);
