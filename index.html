@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filza Rahman</title>
+<meta name="claude:search" content="Filza Rahman’s personal website, styled as an annotated notebook. Tap underlined words to open drawings, try a stroke-order pad, and read about her projects, research, resume and writing.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1e8;--ink:#23241f;--soft:#66685c;--line:#cfccbb;--olive:#586034;--rust:#2f6246;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1e1a;--ink:#eceadf;--soft:#aaab9c;--line:#45473b;--olive:#b4bd84;--rust:#93c4a3}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1e1a;--ink:#eceadf;--soft:#aaab9c;--line:#45473b;--olive:#b4bd84;--rust:#93c4a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 Literata,Georgia,serif}
+.wrap{width:min(70rem,90%);margin:auto}
+a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--ink);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+nav a{text-decoration:none;font-size:.95rem}nav a[aria-current]{color:var(--rust);text-decoration:underline}
+nav svg{width:54px;margin-right:auto;fill:var(--ink)}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(3rem,8vw,6rem);margin:0 0 1.2rem}h2{font-size:2.4rem;margin:3rem 0 1rem}h3{font-size:1.3rem;margin:2rem 0 .3rem;color:var(--olive)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:start;padding-top:3.5rem}
+.lead{font-size:1.45rem;line-height:1.8}
+.w{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-bottom:3px solid var(--olive)}
+.w[aria-pressed=true]{color:var(--rust);border-color:var(--rust)}
+.hand{font:500 1.5rem/1.2 Caveat,cursive;color:var(--rust);transform:rotate(-2deg)}
+figure{margin:0;border:1px solid var(--line);padding:1rem}figure svg,figure canvas{width:100%;display:block}
+canvas{touch-action:none;cursor:crosshair;aspect-ratio:4/3;background:repeating-linear-gradient(var(--bg) 0 31px,var(--line) 31px 32px)}
+.row{display:block;padding:1rem 0;border-bottom:1px solid var(--line);text-decoration:none}.row b{font-family:'Young Serif',serif;font-weight:400;font-size:1.25rem}.row span{display:block;color:var(--soft)}a.row:hover b{color:var(--rust)}
+.btn{font:inherit;font-size:.9rem;background:none;color:inherit;border:1px solid var(--ink);padding:.3rem .8rem;margin:0 .4rem .4rem 0;cursor:pointer}.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.doc{max-width:44rem}.todo{border:1px dashed var(--soft);padding:.8rem 1rem;color:var(--soft)}
+footer{margin-top:5rem;padding:1.5rem 0;border-top:1px solid var(--ink)}
+@media(max-width:760px){.two{grid-template-columns:1fr;gap:2rem;padding-top:1.5rem}nav{position:static}nav svg{width:100%;max-height:28px;object-position:left}}
+pre,textarea,.term{font:.82rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+textarea,.term,input{width:100%;background:#1b1d18;color:#e4e6d8;border:1px solid var(--line);padding:.7rem;margin:0 0 .5rem}
+textarea{height:15rem;resize:vertical;white-space:pre}.term{min-height:4rem;white-space:pre-wrap;overflow-x:auto}pre{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:.4rem;text-align:left}
+.hit{cursor:pointer}
+#nm{display:block;width:100%;max-width:30rem;height:auto;aspect-ratio:600/220;background:none;cursor:default;touch-action:pan-y;margin-top:.5rem}
+nav svg{fill:var(--rust)}
+.intro{font:italic 1rem/1.5 system-ui,sans-serif;color:var(--soft);border-left:3px solid var(--rust);padding-left:.8rem}
+h4{font:400 1.15rem 'Young Serif',serif;margin:1.4rem 0 .6rem}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0}.steps li{counter-increment:s;display:flex;gap:.7rem;align-items:center;margin:.5rem 0}
+.steps li::before{content:counter(s);flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;border:2px solid var(--rust);border-radius:50%;font-size:.8rem}
+.see{font-size:.9rem;color:var(--soft)}#st{font:400 1.4rem 'Young Serif',serif;text-align:center}
+.bits{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}.bits div{flex:1;text-align:center;border:1px solid var(--line);padding:.4rem}.bits b{display:block;font:700 1.7rem ui-monospace,monospace}.bits small{color:var(--soft)}.bits .on{border-color:var(--rust);color:var(--rust);box-shadow:inset 0 -4px var(--rust)}.bits strong{font-size:1.6rem;min-width:3.5rem}
+#read p{font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main"><svg id="fr" viewBox="0 0 90 50" role="img" aria-label="FR"></svg></nav>
+<main id="view"></main>
+<footer><a href="mailto:filza123@tamu.edu">filza123@tamu.edu</a></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+['11111.11110','1.....1...1','1.....1...1','1111..11110','1.....1.1..','1.....1..1.'].forEach((r,y)=>[...r].forEach((c,x)=>{if(c=='1')$('#fr').innerHTML+=`<circle cx="${x*8+4}" cy="${y*8+5}" r="3"/>`}));
+['Home','About','Projects','Research','Resume','CV','Writing','Contact'].forEach(n=>$('nav').insertAdjacentHTML('beforeend',`<a href="#${n.toLowerCase()}">${n}</a>`));
+const row=(t,d,h)=>h?`<a class="row" href="#${h}"><b>${t}</b><span>${d}</span></a>`:`<div class="row"><b>${t}</b><span>${d}</span></div>`;
+const sec=(t,b)=>`<h3>${t}</h3><p>${b}</p>`;
+const todo=t=>`<p class="todo">To come: ${t}</p>`;
+const S=d=>`<svg viewBox="0 0 320 240" fill="none" stroke="currentColor" stroke-width="2" role="img">${d}</svg>`;
+const T=(x,y,t)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" font-size="15">${t}</text>`;
+const art={
+bombay:['Bombay to College Station',S(`<path d="M260 160Q160 10 55 95" stroke-dasharray="6 7"/><circle cx="260" cy="160" r="6"/><circle cx="55" cy="95" r="6"/>${T(225,188,'Bombay')}${T(20,123,'College Station')}`),'Where I grew up, and where I study.'],
+fpga:['FPGA bench',`<div id="modes">${['Counter','Adder','Combination lock'].map((t,i)=>`<button class="btn" data-m="${i}">${t}</button>`).join('')}</div><p class="intro">An FPGA is a chip you can rewire with code. This is a pretend version of the board I practice on.</p><div id="help"></div><div id="board"></div><p id="st" aria-live="polite"></p><div id="read"></div><details><summary>Show the code behind it</summary><pre id="hdl"></pre></details>`,''],
+code:['C++ terminal',`<textarea id="src" spellcheck="false" aria-label="C++ source">#include <iostream>
+using namespace std;
+
+// Edit me, then press Run.
+int gcd(int a, int b) {
+  return b == 0 ? a : gcd(b, a % b);
+}
+
+int main() {
+  int x, y;
+  cin >> x >> y;
+  cout << "gcd = " << gcd(x, y) << endl;
+  return 0;
+}</textarea><input id="in" value="1071 462" aria-label="Program input"><button class="btn" id="run">Run</button><div class="term" id="out" aria-live="polite">Output appears here.</div>`,'Runs in your browser with JSCPP, an interpreter for a subset of C++.']};
+const P={
+risk:['Project Risk Response Assistant','ai software','Built around my AI internship at Kytes, 2026',['Help project management teams manage their risks.','A LangGraph pipeline that validates, classifies, retrieves guidance with FAISS and writes advice with Gemini.','Streamlit, prompts in YAML, SQLite history, on-disk embedding cache, 35 pytest tests.','Vague input, rate limits, and empty model responses that looked like successes.','Chunk size cut 44% and redundant embedding calls removed.']],
+castwide:['Cast Wide','software ai','One idea, rewritten for X, LinkedIn and Reddit',['A solo hackathon build for adapting one rough idea to different platforms.','Three model calls run in parallel, one per platform.','Next.js, TypeScript, DynamoDB and Groq, deployed on Vercel.','Raw line breaks in model output broke JSON parsing; I extracted fields with regex.','Posts in under 10 seconds; 96% on Google Lighthouse.']],
+fpga:['Digital design labs','hardware fpga','Verilog on a Zybo Z7-10',['Coursework that drew me toward hardware and architecture.','Structural, dataflow and behavioral Verilog, simulated in Vivado.','4-bit ALU, 16-bit carry-lookahead adder, counters, clock dividers, traffic light and combination lock FSMs.',null,'Signal timing verified with a logic analyzer.']],
+casper:['Casper Claims','experiments ai','A five-agent LangGraph pipeline with FastAPI and Next.js',[]],
+companion:['The Coding Companion','experiments software','A Streamlit app using Groq and SQLite',[]]};
+const list=f=>Object.entries(P).filter(([,p])=>!f||p[1].includes(f)).map(([k,p])=>row(p[0],p[2],'p-'+k)).join('');
+const V={
+home:`<div class="two"><div><h1>Hi, I’m<canvas id="nm" width="600" height="220" role="img" aria-label="Filza"></canvas></h1><p class="lead">I grew up in <button class="w" data-a="bombay">Bombay</button> among engineers and writers. I study computer engineering at Texas A&amp;M, where I design <button class="w" data-a="fpga">digital hardware</button>, write <button class="w" data-a="code">software</button>, and have done <a href="#research">research on intelligent tutoring for handwriting</a>. Off the clock: writing, languages and tennis.</p><p class="hand">open the underlined words</p><p>Here for work? <a href="#resume">Resume</a>, <a href="#projects">projects</a> and <a href="#research">research</a>.</p></div><figure><h3 id="at"></h3><div id="ab"></div><p class="hand" id="an"></p></figure></div>
+<h2>Lately</h2>${row('AI Intern, Kytes','Summer 2026: error logging, failure analysis and a risk assistant','p-risk')}${row('Undergraduate Researcher, Sketch Recognition Lab','2025 to 2026: user study and statistical evaluation of an intelligent handwriting tutor','research')}${row('Curious about','Semiconductors, computer architecture, computer vision, AI infrastructure')}`,
+about:`<div class="doc"><h2>About</h2><div class="todo">Photo of you, ideally somewhere that means something</div>${sec('Bombay, engineers and writers','Both disciplines were familiar at home. I’m analytical, and I’m just as drawn to storytelling, people and ideas.')}${sec('Why computer engineering','I wanted to understand the machines themselves, not only the software on them: transistors, gates, processors and the layers between.')}${sec('Both sides','Digital logic made me love hardware. Python, C++ and building AI tools showed me how much sits on top of it. I want a strong base in both before choosing.')}${sec('What I’m like','Curious, ambitious, analytical, creative and independent. I set high expectations and I’m not always patient with my own progress.')}${sec('Outside engineering','Writing, literature, music, languages, design, travel, cultures and tennis. Not everything has to go on a resume.')}${sec('Where I’m going','Research, maybe a PhD, work across countries, and one day something of my own.')}</div>`,
+research:`<div class="doc"><h2>Research</h2><h3>Evaluating an intelligent tutoring system for Traditional Mongolian handwriting</h3><p>Sketch Recognition Lab, Texas A&amp;M, 2025 to 2026. System developed by Ga Nan under Dr. Tracy Hammond; evaluated by our team.</p>
+${sec('Problem','Learning the script usually means repetitive practice with little individual feedback outside one-on-one instruction.')}
+${sec('Question','Does automated feedback on handwriting measurably improve learners’ performance?')}
+${sec('Method','IRB-approved, single-session study with 10 participants, each writing 28 letters three times. Attempt 1 copied a template; attempts 2 and 3 followed system feedback. Attempts were scored out of 10: stroke count (2), direction (2), order (2) and shape (4).')}
+<h3>Results</h3><table><tr><th>Comparison</th><th>Paired t-test</th></tr><tr><td>Attempt 1 to 2</td><td>t = −2.66, p = 0.026</td></tr><tr><td>Attempt 1 to 3</td><td>t = −5.23, p &lt; 0.001</td></tr><tr><td>Attempt 2 to 3</td><td>not significant, p = 0.388</td></tr></table>
+<p>Mean scores were 8.40, 8.94 and 9.10. Direction (+0.357) and order (+0.336) improved most; shape fell slightly (−0.121). Overall satisfaction averaged 4.50 out of 5.</p>
+${sec('Limitations','With 10 participants and one session, the study cannot speak to long-term retention. Correlations between improvement and survey ratings were not significant.')}
+${sec('My contribution','Data wrangling, descriptive statistics, t-tests, sub-score and survey analysis in Python, and the analysis pipeline figure on the poster. I also wrote a literature analysis on cognitive offloading due to AI.')}
+${sec('Presented','“Analyzing the Effectiveness of an Intelligent Tutoring System for Learning Mongolian Handwriting”, Student Research Week and ASPIRA Research Expo.')}</div>`,
+resume:`<div class="doc"><h2>Resume</h2>${todo('downloadable PDF')}${sec('Education','Texas A&amp;M University, BS Computer Engineering, May 2029. GPA 3.67/4.0.')}<h3>Experience</h3>${row('AI Intern, Kytes by Product Dossier','June to Aug. 2026. Automated error logging that surfaced 4 failure modes; retries and rollback.')}${row('Engineering Teaching Assistant','Aug. 2026 to present. 50+ students weekly.')}${row('Undergraduate Researcher','Aug. 2025 to May 2026. Sketch Recognition Lab.')}<h3>Projects</h3>${list()}${sec('Skills','C/C++, Python, TypeScript, SQL, Verilog, Vivado, FPGA, logic analyzer, LangGraph, FAISS, Next.js, React, FastAPI, Linux, Git.')}</div>`,
+cv:`<div class="doc"><h2>Curriculum vitae</h2>${todo('downloadable PDF')}${sec('Education','Texas A&amp;M University, BS Computer Engineering, 2029. Digital logic design, data structures, C++ and Python.')}${sec('Research','Sketch Recognition Lab: evaluation of a Mongolian handwriting tutoring system.')}${sec('Presentations','“Analyzing the Effectiveness of an Intelligent Tutoring System for Learning Mongolian Handwriting”, Student Research Week and ASPIRA Research Expo.')}${sec('Teaching','Engineering teaching assistant, ENGR 216.')}${sec('Industry','AI Intern, Kytes, summer 2026.')}${sec('Activities','Marketing Officer, International Student Association.')}${sec('Honors','Distinguished Student Award, Dean’s List.')}</div>`,
+writing:`<div class="doc"><h2>Writing and notes</h2>${['Essays and reflections','Technical notes','Books and literature','Travel and photography','Languages and cultures'].map(t=>row(t,'Nothing published here yet')).join('')}</div>`,
+contact:`<div class="doc"><h2>Say hello</h2><p>About work, research, a project for your business, or a book you think I should read.</p><p><a href="mailto:filza123@tamu.edu">Email</a><br><a href="https://linkedin.com/in/filza-rahman">LinkedIn</a><br><a href="https://github.com/filza-rahman">GitHub</a></p></div>`};
+let mode=0,q=0,sw=[0,0,0,0];
+const HDL=['always @(posedge clk)\n  if (rst) q <= 0;\n  else     q <= q + 1;','assign sum = sw[3:2] + sw[1:0];','// Moore FSM: the output depends only on state\nalways @(posedge clk)\n  if (btn == code[state]) state <= state + 1;\n  else                    state <= 0;\nassign led = (state == 4) ? 4\'hF : state;'];
+function board(){
+const a=sw[0]*2+sw[1],b=sw[2]*2+sw[3];
+const led=mode==0?q:mode==1?(sw[0]*2+sw[1])+(sw[2]*2+sw[3]):q==4?15:q;
+let h='<rect x="4" y="4" width="392" height="262" rx="8" fill="#2f4a35"/>';
+for(let i=0;i<14;i++)h+=`<path d="M170 ${75+i*6}H${130-i*5}V${40+i*3}H20M230 ${75+i*6}H${262+i*5}V${30+i*4}H370" stroke="#6f8f6c" fill="none"/>`;
+h+='<rect x="165" y="65" width="70" height="95" fill="#151613"/><g fill="#d9dccd" font-size="11" text-anchor="middle"><text x="200" y="108">XILINX</text><text x="200" y="124">XC7Z010</text><text x="330" y="160">ZYBO Z7-10</text></g>';
+h+='<g fill="#b9bcae"><rect x="0" y="30" width="34" height="30"/><rect x="0" y="80" width="28" height="40"/><rect x="366" y="40" width="34" height="50"/></g>';
+for(let i=0;i<24;i++)h+=`<circle cx="${60+i*12}" cy="16" r="3" fill="#d5c36a"/>`;
+for(let i=0;i<4;i++){const x=45+i*42,on=led>>(3-i)&1;
+h+=`<text x="${x}" y="172" fill="#d9dccd" font-size="11" text-anchor="middle">${8>>i}</text><circle cx="${x}" cy="185" r="7" fill="${on?'#f4f7a0':'#1d2a20'}" stroke="#d9dccd"/><g class="hit" data-sw="${i}" tabindex="0" role="button" aria-label="Switch ${3-i}"><rect x="${x-10}" y="205" width="20" height="42" fill="#151613"/><rect x="${x-7}" y="${sw[i]?208:228}" width="14" height="16" fill="#d9dccd"/></g><g class="hit" data-b="${3-i}" tabindex="0" role="button" aria-label="Button ${3-i}"><circle cx="${230+i*42}" cy="225" r="15" fill="#b9bcae"/><circle cx="${230+i*42}" cy="225" r="8" fill="#151613"/></g><text x="${230+i*42}" y="256" fill="#d9dccd" font-size="10" text-anchor="middle">BTN${3-i}</text>`}
+$('#board').innerHTML=`<svg viewBox="0 0 400 270">${h}</svg>`;
+$('#st').textContent=['Button presses: '+q,a+' + '+b+' = '+led,q==4?'Unlocked.':'Correct presses: '+q+' of 4'][mode];
+$('#hdl').textContent=HDL[mode];
+const [name,what]=[
+['counter','A circuit that keeps count. It adds 1 each time it gets a signal, like the step counter on your phone.'],
+['adder','A circuit that adds two numbers. It is the part of a calculator or computer that does sums.'],
+['combination lock','A circuit that remembers which buttons you pressed, and unlocks only if the order is right, like a keypad on a door.']][mode];
+const [title,steps,see]=[
+['Counting',['Press <b>BTN0</b> (far right) five times'],'The lights count your presses. <b>BTN3</b> resets.'],
+['Adding 2 + 1',['Flip the <b>far left</b> switch (that is 2)','Flip the <b>far right</b> switch (that is 1)'],'The two left switches are one number, the two right switches the other. The lights are the answer.'],
+['Unlocking',['Press <b>BTN2, BTN0, BTN3, BTN1</b> in order'],'The lights count your correct presses. All four on means unlocked. A wrong press resets.']][mode];
+$('#help').innerHTML=`<h4>What is ${mode==1?'an':'a'} ${name}?</h4><p>${what}</p><h4>Try it: ${title}</h4><ol class="steps">${steps.map(t=>`<li><span>${t}</span></li>`).join('')}</ol><p class="see">${see}</p>`;
+$('#read').innerHTML=`<p>The lights spell a number in <b>binary</b>, using only 1 (on) and 0 (off).</p><div class="bits">${[8,4,2,1].map(v=>`<div class="${led&v?'on':''}"><b>${led&v?1:0}</b><small>worth ${v}</small></div>`).join('')}<strong>= ${led}</strong></div>`;
+$$('[data-m]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.m==mode);b.onclick=()=>{mode=+b.dataset.m;q=0;sw=[0,0,0,0];board()}});
+$$('.hit').forEach(e=>{const go=()=>{if(e.dataset.sw)sw[e.dataset.sw]^=1;else{const b=+e.dataset.b;if(mode==0)q=b==0?(q+1)%16:b==3?0:q;if(mode==2)q=b==[2,0,3,1][q]?q+1:0}const k=e.dataset.sw?`[data-sw="${e.dataset.sw}"]`:`[data-b="${e.dataset.b}"]`;board();$(k).focus()};e.onclick=go;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();go()}}})}
+function term(){$('#run').onclick=()=>{const out=$('#out');out.textContent='Running...';
+const exec=()=>setTimeout(()=>{let o='';try{const code=JSCPP.run($('#src').value,$('#in').value,{stdio:{write:t=>o+=t},maxTimeout:2000});out.textContent=o+'\n[exit '+(code?.v??code??0)+']'}catch(e){out.textContent=o+'\nError: '+(e.message||e)}},20);
+if(window.JSCPP)return exec();const t=document.createElement('script');t.src='js/jscpp.js';t.onload=exec;t.onerror=()=>out.textContent='The C++ interpreter did not load.';document.head.append(t)}}
+function open_(k){const[t,h,n]=art[k];$('#at').textContent=t;$('#ab').innerHTML=h;$('#an').textContent=n;$$('.w').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==k));if(k=='fpga')board();if(k=='code')term()}
+function dots(){const c=$('#nm');if(!c)return;const g=c.getContext('2d'),o=document.createElement('canvas');o.width=600;o.height=220;
+const x=o.getContext('2d');x.font='700 210px Arial,Helvetica,sans-serif';x.fillText('Filza',8,175,584);
+const d=x.getImageData(0,0,600,220).data,P=[];for(let j=4;j<220;j+=9)for(let i=4;i<600;i+=9)if(d[(j*600+i)*4+3]>128)P.push({x:i,y:j,tx:i,ty:j,vx:0,vy:0});
+let mx=-999,my=-999;c.onpointermove=e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)*600/r.width;my=(e.clientY-r.top)*220/r.height};c.onpointerleave=()=>mx=my=-999;
+(function draw(){if(!c.isConnected)return;g.clearRect(0,0,600,220);g.fillStyle=getComputedStyle(c).getPropertyValue('--rust');
+for(const p of P){const dx=p.x-mx,dy=p.y-my,h=Math.hypot(dx,dy)||1;if(h<55){p.vx+=dx/h*1.6;p.vy+=dy/h*1.6}
+p.vx=(p.vx+(p.tx-p.x)*.03)*.82;p.vy=(p.vy+(p.ty-p.y)*.03)*.82;p.x+=p.vx;p.y+=p.vy;g.beginPath();g.arc(p.x,p.y,3.3,0,7);g.fill()}
+requestAnimationFrame(draw)})()}
+function route(){const h=location.hash.slice(1)||'home';let html=V[h];
+if(h=='projects')html=`<div class="doc"><h2>Projects</h2>${[['','All'],['hardware','Hardware'],['fpga','FPGA and Verilog'],['software','Software'],['ai','AI and ML'],['experiments','Experiments']].map(([k,t])=>`<button class="btn" data-f="${k}" aria-pressed="${!k}">${t}</button>`).join('')}<div id="pl">${list()}</div></div>`;
+const p=P[h.slice(2)];if(h.startsWith('p-')&&p)html=`<div class="doc"><p><a href="#projects">All projects</a></p><h2>${p[0]}</h2><p>${p[2]}</p>${['Motivation','Approach','Implementation','Challenges','Outcomes'].map((t,i)=>`<h3>${t}</h3>${p[3][i]?`<p>${p[3][i]}</p>`:todo('your account of this')}`).join('')}${todo('screenshots or a demo video')}</div>`;
+$('#view').innerHTML=html||V.home;
+$$('nav a').forEach(a=>a.hash=='#'+(h.startsWith('p-')?'projects':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+$$('.w').forEach(b=>b.onclick=()=>open_(b.dataset.a));if($('#ab'))open_('fpga');dots();
+$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#pl').innerHTML=list(b.dataset.f)});scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
