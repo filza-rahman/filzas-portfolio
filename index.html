@@ -366,10 +366,28 @@
         width: 100%;
         max-width: 22rem;
         height: auto;
-        aspect-ratio: auto;
-        background: none;
-        cursor: default;
-        touch-action: auto;
+      }
+      .side {
+        min-width: 0;
+      }
+      .howdy {
+        font:
+          1.4rem "Young Serif",
+          serif;
+        color: var(--soft);
+        margin: 3rem 0 0;
+      }
+      #type {
+        font:
+          clamp(2.6rem, 5.5vw, 4.8rem) / 1.1 "Young Serif",
+          serif;
+        color: var(--rust);
+        min-height: 3.3em;
+        margin: 0.5rem 0;
+      }
+      #type::after {
+        content: "|";
+        color: var(--ink);
       }
     </style>
   </head>
@@ -514,19 +532,25 @@ int main() {
 <p class="lead">I grew up in <button class="w" data-a="bombay">Bombay</button> among engineers and writers. 
 I study computer engineering at Texas A&amp;M, where I design <button class="w" data-a="fpga">digital hardware</button>, write <button class="w" data-a="code">software</button>, and have done <a href="#research">research on intelligent tutoring for handwriting</a>. 
 Off the clock: writing, languages and tennis.</p>
-<p class="hand">open the underlined words</p>
+<p class="hand">tap an underlined word, tap again to close</p>
 <p>Here for work? <a href="#resume">Resume</a>, <a href="#projects">projects</a> and <a href="#research">research</a>.</p></div>
-<figure>
+<div class="side">
+<div id="titles">
+<p class="howdy">Howdy! I’m</p>
+<p id="type" aria-hidden="true"></p>
+</div>
+<figure hidden>
 <h3 id="at"></h3>
 <div id="ab"></div>
-<p class="hand" id="an"></p></figure></div>
+<p class="hand" id="an"></p></figure>
+</div></div>
 <h2>Lately</h2>
 ${row("AI Intern, Kytes", "Summer 2026: error logging, failure analysis and a risk assistant", "p-risk")}
 ${row("Undergraduate Researcher, Sketch Recognition Lab", "2025 to 2026: user study and statistical evaluation of an intelligent handwriting tutor", "research")}
 ${row("Curious about", "Semiconductors, computer architecture, computer vision, AI infrastructure")}`,
         about: `<div class="doc">
 <h2>About</h2>
-<canvas id="me" role="img" aria-label="Portrait of Filza"></canvas>
+<img id="me" src="photo.jpg" alt="Filza Rahman" onerror="this.remove()">
 ${sec("Bombay, engineers and writers", "Both disciplines were familiar at home. I’m analytical, and I’m just as drawn to storytelling, people and ideas.")}
 ${sec("Why computer engineering", "I wanted to understand the machines themselves, not only the software on them: transistors, gates, processors and the layers between.")}
 ${sec("Both sides", "Digital logic made me love hardware. Python, C++ and building AI tools showed me how much sits on top of it. I want a strong base in both before choosing.")}
@@ -716,6 +740,15 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
         };
       }
       function open_(k) {
+        const word = $(`.w[data-a="${k}"]`),
+          closing = word.getAttribute("aria-pressed") == "true";
+        $("figure").hidden = closing;
+        $("#titles").hidden = !closing;
+        if (closing) {
+          word.setAttribute("aria-pressed", "false");
+          $("#ab").innerHTML = "";
+          return;
+        }
         const [t, h, n] = art[k];
         $("#at").textContent = t;
         $("#ab").innerHTML = h;
@@ -773,37 +806,46 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
         })();
       }
 
-      // ---------- Dot-matrix photo (reads photo.jpg) ----------
-      function portrait() {
-        const c = $("#me");
-        if (!c) return;
-        const img = new Image();
-        img.onerror = () => (c.hidden = true);
-        img.onload = () => {
-          const W = 70,
-            H = Math.round((W * img.height) / img.width),
-            o = document.createElement("canvas");
-          o.width = W;
-          o.height = H;
-          const x = o.getContext("2d");
-          x.drawImage(img, 0, 0, W, H);
-          const d = x.getImageData(0, 0, W, H).data;
-          c.width = W * 8;
-          c.height = H * 8;
-          const g = c.getContext("2d"),
-            css = getComputedStyle(c);
-          g.fillStyle = css.getPropertyValue("--rust");
-          const dark = css.getPropertyValue("--bg").trim() == "#1d1e1a";
-          for (let j = 0; j < H; j++)
-            for (let i = 0; i < W; i++) {
-              const k = (j * W + i) * 4,
-                l = (0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]) / 255;
-              g.beginPath();
-              g.arc(i * 8 + 4, j * 8 + 4, 3.8 * (dark ? l : 1 - l), 0, 7);
-              g.fill();
-            }
-        };
-        img.src = "photo.jpg";
+      // ---------- Typing titles on the home page ----------
+      const TITLES = [
+        "a Computer Engineering student.",
+        "an Undergraduate Researcher.",
+        "an AI Intern.",
+        "an Engineering Teaching Assistant.",
+        "a digital hardware designer.",
+        "a Marketing Officer.",
+        "a conference webmaster.",
+        "a writer.",
+        "a tennis player.",
+        "from Bombay.",
+      ];
+      let typing;
+      function typer() {
+        clearTimeout(typing);
+        const el = $("#type");
+        if (!el) return;
+        $("#titles").setAttribute("aria-label", "I’m " + TITLES.join(" "));
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          el.innerHTML = TITLES.join("<br>");
+          return;
+        }
+        let title = 0,
+          length = 0,
+          step = 1;
+        (function tick() {
+          length += step;
+          el.textContent = TITLES[title].slice(0, length);
+          let wait = step > 0 ? 70 : 35;
+          if (length == TITLES[title].length) {
+            step = -1;
+            wait = 1600;
+          } else if (length == 0) {
+            step = 1;
+            title = (title + 1) % TITLES.length;
+            wait = 300;
+          }
+          typing = setTimeout(tick, wait);
+        })();
       }
 
       // ---------- Switching between tabs ----------
@@ -831,9 +873,8 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
             : a.removeAttribute("aria-current"),
         );
         $$(".w").forEach((b) => (b.onclick = () => open_(b.dataset.a)));
-        if ($("#ab")) open_("fpga");
+        typer();
         dots();
-        portrait();
         $$("[data-f]").forEach(
           (b) =>
             (b.onclick = () => {
