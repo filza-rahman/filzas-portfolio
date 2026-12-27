@@ -430,7 +430,7 @@
           if (c == "1") $("#fr").innerHTML += `<circle cx="${x * 8 + 4}" cy="${y * 8 + 5}" r="3"/>`;
         }),
       );
-      ["Home", "About", "Projects", "Research", "Resume", "CV", "Writing", "Contact"].forEach((n) =>
+      ["Home", "", "Projects", "Research", "Resume", "CV", "Writing", "Contact"].forEach((n) =>
         $("nav").insertAdjacentHTML("beforeend", `<a href="#${n.toLowerCase()}">${n}</a>`),
       );
       const row = (t, d, h) =>
@@ -562,16 +562,13 @@ Off the clock: writing, languages and tennis.</p>
 <h2>Lately</h2>
 ${row("AI Intern, Kytes", "Summer 2026: error logging, failure analysis and a risk assistant", "p-risk")}
 ${row("Undergraduate Researcher, Sketch Recognition Lab", "2025 to 2026: user study and statistical evaluation of an intelligent handwriting tutor", "research")}
-${row("Curious about", "Semiconductors, computer architecture, computer vision, AI infrastructure")}`,
+${row("Curious ", "Semiconductors, computer architecture, computer vision, AI infrastructure")}`,
         about: `<div class="doc">
 <h2>About</h2>
 <img id="me" src="photo.jpg" alt="Filza Rahman" onerror="this.remove()">
-${sec("Bombay, engineers and writers", "Both disciplines were familiar at home. I’m analytical, and I’m just as drawn to storytelling, people and ideas.")}
-${sec("Why computer engineering", "I wanted to understand the machines themselves, not only the software on them: transistors, gates, processors and the layers between.")}
-${sec("Both sides", "Digital logic made me love hardware. Python, C++ and building AI tools showed me how much sits on top of it. I want a strong base in both before choosing.")}
-${sec("What I’m like", "Curious, ambitious, analytical, creative and independent. I set high expectations and I’m not always patient with my own progress.")}
-${sec("Outside engineering", "Writing, literature, music, languages, design, travel, cultures and tennis. Not everything has to go on a resume.")}
-${sec("Where I’m going", "Research, maybe a PhD, work across countries, and one day something of my own.")}</div>`,
+<p>I grew up in Bombay, in a family where engineering and writing were both part of life, and I never felt I had to pick one. I chose computer engineering because I wanted to understand the machines themselves, down to the gates and processors. Digital logic got me hooked on hardware, while Python, C++ and building AI tools showed me how much can be built on top of it.</p>
+<p>Away from engineering, I write, play tennis and get happily lost in languages, history, design and other cultures. I ask a lot of questions and set high expectations for myself. I’d like to do research, maybe a PhD, work in different countries and eventually build something of my own, while leaving room to change my mind.</p>
+</div>`,
         research: `<div class="doc">
 <h2>Research</h2>
 <h3>Evaluating an intelligent tutoring system for Traditional Mongolian handwriting</h3>
