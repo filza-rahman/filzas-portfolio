@@ -430,7 +430,7 @@
           if (c == "1") $("#fr").innerHTML += `<circle cx="${x * 8 + 4}" cy="${y * 8 + 5}" r="3"/>`;
         }),
       );
-      ["Home", "", "Projects", "Research", "Resume", "CV", "Writing", "Contact"].forEach((n) =>
+      ["Home", "About", "Projects", "Research", "Resume", "CV", "Writing", "Contact"].forEach((n) =>
         $("nav").insertAdjacentHTML("beforeend", `<a href="#${n.toLowerCase()}">${n}</a>`),
       );
       const row = (t, d, h) =>
