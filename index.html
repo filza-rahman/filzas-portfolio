@@ -889,8 +889,8 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
 
       // ---------- Research tab ----------
       const GUIDE = [
-        [[230, 40], [230, 100], [230, 160], [230, 260]],
-        [[230, 100], [180, 90], [150, 130], [180, 170], [230, 160]],
+        [[260, 40], [260, 260]],
+        [[90, 90], [105, 145], [145, 180], [200, 195], [260, 190]],
       ];
       // n points spaced evenly along a path
       function even(pts, n = 32) {
@@ -952,8 +952,8 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
           g.setLineDash([]);
           g.font = "20px Georgia,serif";
           g.fillStyle = css("--ink");
-          g.fillText("1", 242, 45);
-          g.fillText("2", 236, 92);
+          g.fillText("1", 274, 47);
+          g.fillText("2", 66, 97);
           GUIDE.forEach(([p]) => {
             g.beginPath();
             g.arc(...p, 6, 0, 7);
@@ -1084,8 +1084,5 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
       addEventListener("hashchange", route);
       route();
     </script>
-  </body>
-</html>
-
   </body>
 </html>
