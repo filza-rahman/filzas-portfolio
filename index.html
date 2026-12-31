@@ -389,6 +389,12 @@
         content: "|";
         color: var(--ink);
       }
+      /* Research tab */
+      .poster img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+      #pad { display: block; width: 100%; max-width: 20rem; aspect-ratio: 4/3; margin-bottom: 0.6rem; border: 1px solid var(--line); }
+      .bar { display: grid; grid-template-columns: 8rem 1fr 5.5rem; gap: 0.8rem; align-items: center; margin: 0.4rem 0; }
+      .bar i { display: block; height: 0.8rem; background: var(--rust); transition: width 0.5s; }
+      .answer { border-left: 3px solid var(--rust); padding-left: 0.8rem; }
       /* Full-width layout for all tabs */
       .doc { max-width: none; }
       .doc:has(> h3), .doc:has(> .row) { display: grid; grid-template-columns: 1fr 2.3fr; align-content: start; }
@@ -403,7 +409,7 @@
       .doc:has(> .row):not(:has(> h3)) > h2 { grid-column: 1 / -1; }
       #pl .row { border-top: 3px solid var(--rust); border-bottom: 0; padding: 1.2rem 0 2rem; }
       .doc:not(:has(> h3, > .row, > #pl)) > p { font-size: 1.6rem; }
-      @media (max-width: 760px) { .doc > * { grid-column: 1 / -1; } .doc > h3 { padding-bottom: 0; } .doc > h3 + * { border-top: 0; padding-top: 0.6rem; } }
+      @media (max-width: 760px) { .doc > * { grid-column: 1 / -1; } .doc > h3 { grid-column: 1 / -1; padding-bottom: 0; } .doc > h3 + * { border-top: 0; padding-top: 0.6rem; } }
 
     </style>
   </head>
@@ -573,6 +579,15 @@ ${row("Curious ", "Semiconductors, computer architecture, computer vision, AI in
 <h2>Research</h2>
 <h3>Evaluating an intelligent tutoring system for Traditional Mongolian handwriting</h3>
 <p>Sketch Recognition Lab, Texas A&amp;M, 2025 to 2026. System developed by Ga Nan under Dr. Tracy Hammond; evaluated by our team.</p>
+<h3>The poster</h3>
+<div><a class="poster" href="poster.jpg" target="_blank" rel="noopener"><img src="poster.jpg" width="2212" height="1659" alt="Research poster on the handwriting tutor study: motivation, methods, results charts and future work. The main findings are written out below."></a>
+<p class="see">Presented at Student Research Week and ASPIRA Research Expo. Select it to read it full size.</p></div>
+<h3>Try being graded</h3>
+<div><p>Our study scored four things. Trace the two dashed strokes, starting at each numbered dot.</p>
+<canvas id="pad" width="400" height="300" role="img" aria-label="Drawing pad with two numbered guide strokes"></canvas>
+<button class="btn" id="grade">Grade me</button><button class="btn" id="wipe">Clear</button>
+<p id="fb" aria-live="polite"></p>
+<p class="see">A toy I made to show the idea. It is not the lab’s tutoring system, and the shape is not a Mongolian letter.</p></div>
 ${sec("Problem", "Learning the script usually means repetitive practice with little individual feedback outside one-on-one instruction.")}
 ${sec("Question", "Does automated feedback on handwriting measurably improve learners’ performance?")}
 ${sec("Method", "IRB-approved, single-session study with 10 participants, each writing 28 letters three times. Attempt 1 copied a template; attempts 2 and 3 followed system feedback. Attempts were scored out of 10: stroke count (2), direction (2), order (2) and shape (4).")}
@@ -589,8 +604,21 @@ ${sec("Method", "IRB-approved, single-session study with 10 participants, each w
 <td>Attempt 2 to 3</td>
 <td>not significant, p = 0.388</td></tr></table>
 <p>Mean scores were 8.40, 8.94 and 9.10. Direction (+0.357) and order (+0.336) improved most; shape fell slightly (−0.121). Overall satisfaction averaged 4.50 out of 5.</p>
+<h3>What changed</h3>
+<div><button class="btn" data-at="0">Attempt 1</button><button class="btn" data-at="1">Attempt 3</button><div id="bars" aria-live="polite"></div>
+<p class="see">Shape is the one that did not improve, and its feedback was also rated lowest in our survey.</p></div>
 ${sec("Limitations", "With 10 participants and one session, the study cannot speak to long-term retention. Correlations between improvement and survey ratings were not significant.")}
 ${sec("My contribution", "Data wrangling, descriptive statistics, t-tests, sub-score and survey analysis in Python, and the analysis pipeline figure on the poster. I also wrote a literature analysis on cognitive offloading due to AI.")}
+<h3>Guess before you read</h3>
+<div><p>My literature review looks at what happens to our thinking when AI does the work. One of its ideas is to make people commit to an answer before showing them the AI’s. So, your turn:</p>
+<p><b>On average, how does a human working with AI do, compared with whichever is better alone?</b></p>
+<button class="btn" data-g="Better">Better</button><button class="btn" data-g="About the same">About the same</button><button class="btn" data-g="Worse">Worse</button>
+<div id="reveal" aria-live="polite"></div></div>
+<h3>Scaffold or atrophy?</h3>
+<div><p>The same tool can go two ways, depending on how we work with it.</p>
+<button class="btn" data-mo="0">Scaffold</button><button class="btn" data-mo="1">Atrophy</button>
+<div id="model" aria-live="polite"></div>
+<p><a href="cognitive-cost-of-convenience.pdf" target="_blank" rel="noopener">Read the full review: The Cognitive Cost of Convenience (PDF)</a></p></div>
 ${sec("Presented", "“Analyzing the Effectiveness of an Intelligent Tutoring System for Learning Mongolian Handwriting”, Student Research Week and ASPIRA Research Expo.")}</div>`,
         resume: `<div class="doc">
 <h2>Resume</h2>
@@ -859,6 +887,163 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
         })();
       }
 
+      // ---------- Research tab ----------
+      const GUIDE = [
+        [[230, 40], [230, 100], [230, 160], [230, 260]],
+        [[230, 100], [180, 90], [150, 130], [180, 170], [230, 160]],
+      ];
+      // n points spaced evenly along a path
+      function even(pts, n = 32) {
+        const at = [0];
+        for (let i = 1; i < pts.length; i++)
+          at.push(at[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        return Array.from({ length: n }, (_, k) => {
+          const d = (at.at(-1) * k) / (n - 1);
+          let i = 1;
+          while (i < pts.length - 1 && at[i] < d) i++;
+          const t = (d - at[i - 1]) / (at[i] - at[i - 1] || 1);
+          return [0, 1].map((j) => pts[i - 1][j] + (pts[i][j] - pts[i - 1][j]) * t);
+        });
+      }
+      // average distance between matching points
+      const gap = (a, b) => {
+        const q = even(b);
+        return even(a).reduce((s, p, i) => s + Math.hypot(p[0] - q[i][0], p[1] - q[i][1]), 0) / q.length;
+      };
+      function score(strokes) {
+        const n = strokes.length;
+        const count = n == 2 ? 2 : n == 1 || n == 3 ? 1 : 0;
+        // match each drawn stroke to its nearest guide, ignoring direction
+        const m = strokes.map((s) => {
+          const c = GUIDE.map((g, i) => {
+            const f = gap(s, g),
+              r = gap(s, [...g].reverse());
+            return { i, d: Math.min(f, r), back: r < f };
+          });
+          return c[0].d <= c[1].d ? c[0] : c[1];
+        });
+        const both = new Set(m.map((x) => x.i)).size == 2;
+        const direction = m.filter((x, k) => !x.back && m.findIndex((y) => y.i == x.i) == k).length;
+        const order = both && m[0].i == 0 ? 2 : 0;
+        const off = m.reduce((s, x) => s + x.d, 0) / (n || 1);
+        const fit = off < 12 ? 4 : off < 20 ? 3 : off < 30 ? 2 : off < 45 ? 1 : 0;
+        const shape = both ? fit : Math.min(fit, 2);
+        return { count, direction, order, shape };
+      }
+      function research() {
+        const c = $("#pad");
+        if (!c) return;
+        const g = c.getContext("2d");
+        let strokes = [],
+          cur = null;
+        const css = (v) => getComputedStyle(c).getPropertyValue(v);
+        const line = (pts) => {
+          g.beginPath();
+          pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p)));
+          g.stroke();
+        };
+        function paint() {
+          g.clearRect(0, 0, 400, 300);
+          g.lineCap = g.lineJoin = "round";
+          g.strokeStyle = css("--soft");
+          g.lineWidth = 3;
+          g.setLineDash([6, 8]);
+          GUIDE.forEach(line);
+          g.setLineDash([]);
+          g.font = "20px Georgia,serif";
+          g.fillStyle = css("--ink");
+          g.fillText("1", 242, 45);
+          g.fillText("2", 236, 92);
+          GUIDE.forEach(([p]) => {
+            g.beginPath();
+            g.arc(...p, 6, 0, 7);
+            g.fill();
+          });
+          g.strokeStyle = css("--rust");
+          g.lineWidth = 7;
+          strokes.forEach(line);
+        }
+        const pos = (e) => {
+          const r = c.getBoundingClientRect();
+          return [((e.clientX - r.left) * 400) / r.width, ((e.clientY - r.top) * 300) / r.height];
+        };
+        c.onpointerdown = (e) => {
+          c.setPointerCapture(e.pointerId);
+          strokes.push((cur = [pos(e)]));
+          paint();
+        };
+        c.onpointermove = (e) => {
+          if (!cur) return;
+          cur.push(pos(e));
+          paint();
+        };
+        c.onpointerup = c.onpointercancel = () => {
+          // a tap is not a stroke
+          if (cur && cur.length < 3) strokes.pop();
+          cur = null;
+          paint();
+        };
+        $("#wipe").onclick = () => {
+          strokes = [];
+          $("#fb").textContent = "";
+          paint();
+        };
+        $("#grade").onclick = () => {
+          if (!strokes.length) return ($("#fb").textContent = "Draw something first.");
+          const s = score(strokes);
+          const total = s.count + s.direction + s.order + s.shape;
+          const tips = [
+            s.count < 2 && "Use exactly two strokes.",
+            s.direction < 2 && "Start each stroke at its dot.",
+            s.order < 2 && "Draw stroke 1, then stroke 2.",
+            s.shape < 4 && "Stay closer to the dashed line.",
+          ].filter(Boolean);
+          $("#fb").innerHTML =
+            `<b>${total} / 10</b>. Count ${s.count}/2, direction ${s.direction}/2, order ${s.order}/2, shape ${s.shape}/4.<br>${tips.join(" ") || "Mastered."}`;
+        };
+        paint();
+
+        const SUB = [
+          ["Direction", 2, 1.371, 1.729],
+          ["Order", 2, 1.593, 1.929],
+          ["Count", 2, 1.821, 1.95],
+          ["Shape", 4, 3.614, 3.493],
+        ];
+        $("#bars").innerHTML = SUB.map(
+          ([n]) => `<div class="bar"><span>${n}</span><span><i></i></span><small></small></div>`,
+        ).join("");
+        const attempt = (a) => {
+          $$("#bars .bar").forEach((row, i) => {
+            const [, max, ...v] = SUB[i];
+            row.querySelector("i").style.width = (v[a] / max) * 100 + "%";
+            row.querySelector("small").textContent = v[a].toFixed(2) + " / " + max;
+          });
+          $$("[data-at]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.at == a));
+        };
+        $$("[data-at]").forEach((b) => (b.onclick = () => attempt(+b.dataset.at)));
+        attempt(0);
+
+        $$("[data-g]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              $$("[data-g]").forEach((x) => x.setAttribute("aria-pressed", x == b));
+              $("#reveal").innerHTML =
+                `<p class="answer">You said <b>${b.dataset.g.toLowerCase()}</b>. A meta-analysis of 106 experiments found the pair did <b>worse</b> on average than the better of the two alone, though better than the human alone. <a href="https://doi.org/10.1038/s41562-024-02024-1" target="_blank" rel="noopener">Vaccaro, Almaatouq and Malone, 2024</a>.</p>`;
+            }),
+        );
+
+        const MODEL = [
+          ["AI takes the repetitive, low-level tasks.", "That frees up working memory.", "You spend it on critique, judgement and ideas."],
+          ["AI takes the whole problem.", "You settle into the path of least effort.", "The skills needed to catch its mistakes fade."],
+        ];
+        const model = (m) => {
+          $("#model").innerHTML = `<ol class="steps">${MODEL[m].map((t) => `<li><span>${t}</span></li>`).join("")}</ol>`;
+          $$("[data-mo]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.mo == m));
+        };
+        $$("[data-mo]").forEach((b) => (b.onclick = () => model(+b.dataset.mo)));
+        model(0);
+      }
+
       // ---------- Switching between tabs ----------
       function route() {
         const h = location.hash.slice(1) || "home";
@@ -886,6 +1071,7 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
         $$(".w").forEach((b) => (b.onclick = () => open_(b.dataset.a)));
         typer();
         dots();
+        research();
         $$("[data-f]").forEach(
           (b) =>
             (b.onclick = () => {
@@ -898,5 +1084,8 @@ ${sec("Honors", "Distinguished Student Award, Dean’s List.")}</div>`,
       addEventListener("hashchange", route);
       route();
     </script>
+  </body>
+</html>
+
   </body>
 </html>
